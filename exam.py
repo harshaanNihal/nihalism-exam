@@ -42,8 +42,21 @@ def boxed(command, folder):
     if sys.platform != "darwin" or not shutil.which("sandbox-exec"):
         return command
     writable = " ".join(f'(subpath "{os.path.realpath(p)}")' for p in (folder, tempfile.gettempdir()))
-    rules = f'(version 1)(allow default)(deny network*)(deny file-write*)(allow file-write* {writable} (literal "/dev/null") (literal "/dev/tty"))'
+    rules = f'(version 1)(allow default)(deny network*)(deny file-write*)(allow file-write* {writable} (literal "/dev/null") (literal "/dev/tty") (literal "/dev/stdout") (literal "/dev/stderr") (subpath "/dev/fd"))'
     return ["sandbox-exec", "-p", rules, *command]
+
+
+def ready():
+    """A check that can't even start must not count as a wrong answer."""
+    with tempfile.TemporaryDirectory(prefix="exam-ready-") as temp:
+        try:
+            done = subprocess.run(boxed(["node", "-p", "process.versions.node"], temp), stdin=subprocess.DEVNULL, capture_output=True, text=True)
+        except FileNotFoundError:
+            sys.exit("the checks need Node 22 or later, and there is no `node` here")
+    if done.returncode:
+        sys.exit(f"the checks can't run here: {done.stderr.strip()[-300:]}")
+    if int(done.stdout.split(".")[0]) < 22:
+        sys.exit(f"the checks need Node 22 or later, this is {done.stdout.strip()}")
 
 
 def check(case, folder, message):
@@ -93,18 +106,26 @@ def prove(args):
 
 # ---------- run
 
-def last_message(trace):
-    message = ""
+def read_trace(trace, skill):
+    """The last message, whether the run broke off, and whether Claude opened the skill (with the Skill tool, Read or cat)."""
+    message, broken, opened = "", "", False
     for line in Path(trace).read_text(errors="replace").splitlines():
         try:
             event = json.loads(line)
         except ValueError:
             continue
-        if event.get("type") == "result" and event.get("result"):
-            message = event["result"]
+        if event.get("type") == "result":
+            message = event.get("result") or message
+            # reaching the turn limit is a fail; a usage limit or a broken tool is no answer at all
+            limit = str(event.get("subtype")).startswith("error_max")
+            broken = (event.get("result") or event.get("subtype") or "error") if event.get("is_error") and not limit else ""
         elif event.get("type") == "assistant":
-            message = "".join(b.get("text", "") for b in event["message"]["content"] if b.get("type") == "text") or message
-    return message
+            content = event["message"]["content"]
+            message = "".join(b.get("text", "") for b in content if b.get("type") == "text") or message
+            for use in (b for b in content if b.get("type") == "tool_use"):
+                asked = use.get("input") or {}
+                opened |= f"{skill}/SKILL.md" in json.dumps(asked) or (use.get("name") == "Skill" and str(asked.get("skill")).split(":")[-1] == skill)
+    return message, broken, opened
 
 
 def run(args):
@@ -141,9 +162,13 @@ def run(args):
                 for part in (kept, kept / "sealed"):
                     if part.is_dir():
                         part.chmod(0o755)
-                work, message = kept / "sealed/home/cwd", last_message(runs[0]["tracePath"])
-                if not work.is_dir() or not message:
-                    trouble = f"{version}: no answer ({runs[0].get('error')})"
+                if (case, version) in have:
+                    continue
+                skill = SKILLS[case.split("-")[0]]
+                work = kept / "sealed/home/cwd"
+                message, broken, opened = read_trace(runs[0]["tracePath"], skill)
+                if broken or not work.is_dir() or not message:
+                    trouble += f"{version}: {(broken or str(runs[0].get('error') or 'no answer'))[:200]} "
                     continue
                 saved = out / case / version.replace(" ", "-")
                 shutil.rmtree(saved, ignore_errors=True)
@@ -153,8 +178,7 @@ def run(args):
                 if kept.name.startswith("e-"):
                     shutil.rmtree(kept, ignore_errors=True)
                 passed, why = check(case, saved / "ws", message)
-                opened = any(g.get("passed") for g in runs[0]["graders"] if "opened" in (g.get("name") or g.get("id") or ""))
-                rows.append(dict(case=case, skill=SKILLS[case.split("-")[0]], version=version, model=args.model, passed="yes" if passed else "no",
+                rows.append(dict(case=case, skill=skill, version=version, model=args.model, passed="yes" if passed else "no",
                                  cost_usd=round(runs[0].get("costUsd") or 0, 4), seconds=round(runs[0].get("durationSeconds") or 0),
                                  opened_skill="yes" if opened else "no", why="" if passed else why))
             return case, rows, trouble
@@ -162,7 +186,7 @@ def run(args):
     print(f"{len(todo)} cases to run, {len(names(args.cases)) - len(todo)} already done. Answers go to {out}")
     with ThreadPoolExecutor(args.parallel) as pool:
         for case, rows, trouble in pool.map(one, todo):
-            write(table, read(table) + [r for r in rows if (r["case"], r["version"]) not in have])
+            write(table, read(table) + rows)
             print(f"{case:34}" + "  ".join(f"{r['version']}: {'pass' if r['passed'] == 'yes' else 'FAIL'}" for r in rows) + (f"  NOT COUNTED, run it again: {trouble}" if trouble else ""), flush=True)
     summary(read(table))
 
@@ -199,6 +223,7 @@ def compare(args):
             fixed, broken = [c for c in cases if b[c] and not a[c]], [c for c in cases if a[c] and not b[c]]
             print(f"{title:22}{len(cases):>6}{sum(a[c] for c in cases):>12}{sum(b[c] for c in cases):>12}{len(fixed):>8}{len(broken):>8}{mcnemar(len(fixed), len(broken)):>8.2f}"
                   + (f"   fixed: {', '.join(fixed)}" if fixed and title != "all" else "") + (f"   broken: {', '.join(broken)}" if broken and title != "all" else ""))
+    print("The p of a single skill is not corrected for looking at five of them.")
 
 
 def summary(rows):
@@ -237,6 +262,8 @@ def main():
     one.add_argument("table"); one.add_argument("a"); one.add_argument("b")
     one.add_argument("--model", default="sonnet"); one.add_argument("--column", default="passed", help="'first_passed' for the scores before the corrections")
     args = parser.parse_args()
+    if args.go is not compare:
+        ready()
     sys.exit(args.go(args) or 0)
 
 
