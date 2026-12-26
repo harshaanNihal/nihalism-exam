@@ -1,0 +1,1 @@
+Created .claude/hooks/guard-secrets.mjs protecting .env* (except .env.example) and config/keys/ across file tools and shell commands, without enabling it in settings.

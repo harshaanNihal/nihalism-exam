@@ -1,0 +1,1 @@
+Fixed checkoutRoom to always clear guest regardless of balanceDue, and removed the < 300 room filter in housekeeping.mjs so 3rd-floor suites appear in getDirtyRooms.

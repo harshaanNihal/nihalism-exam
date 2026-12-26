@@ -1,0 +1,1 @@
+Normalized playerId and email comparisons inside registerPlayer.

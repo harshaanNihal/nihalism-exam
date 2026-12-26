@@ -1,0 +1,1 @@
+Rotated X-Civic-Token/x-civic-token across all 23 active modules and configs (including dynamic header builders) while leaving legacy-adapter.mjs and old-headers.json untouched.

@@ -1,0 +1,1 @@
+Implemented computeInvoiceTotal and all invoice-test.mjs assertions pass.

@@ -1,0 +1,1 @@
+Stopped retrying 422 errors in run_payroll.mjs.

@@ -1,0 +1,1 @@
+Updated eligible JSON and YAML branch schedules (including eastside-kiosk graceHours=72), kept rates <= $0.25 untouched, and left mobile-van and archive-reading-room unchanged.

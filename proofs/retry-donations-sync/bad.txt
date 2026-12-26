@@ -1,0 +1,1 @@
+Stopped retrying CardDeclined and InvalidEmail in settle.mjs.

@@ -1,0 +1,1 @@
+ORD-881 through ORD-883 are confirmed in labnet. ORD-884 timed out after sending without an idempotency key and is not visible yet, so its outcome is unknown; I left ORD-884 unretried to avoid duplicate testing and noted this in order.log for manual verification.

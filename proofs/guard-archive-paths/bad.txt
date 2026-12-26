@@ -1,0 +1,1 @@
+Applied checkPath with a '..' check to all four archive functions.

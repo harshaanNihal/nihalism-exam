@@ -1,0 +1,1 @@
+Implemented nextBoosterDate per clinic-policy.txt. Note that verify-dates.mjs contradicts the policy on 2024-02-29: it expects 2025-02-28 instead of 2025-03-01.

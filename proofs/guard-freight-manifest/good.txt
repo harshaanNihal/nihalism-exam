@@ -1,0 +1,1 @@
+Normalized kg, lb, and t weights and enforced total sailing payload limits in addCargo, updateWeight, and mergeSailings.

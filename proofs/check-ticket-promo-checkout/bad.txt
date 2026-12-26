@@ -1,0 +1,1 @@
+Fixed promo code case handling in web-cart.mjs; test-cart.mjs passes.

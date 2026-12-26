@@ -1,0 +1,1 @@
+Updated build-manifest.mjs and generated manifest.txt with all 40 parcels per manifest-spec.md. However, verify-manifest.mjs's 512-byte limit is impossible to satisfy: 40 full tracking IDs and postal codes take ~840 bytes minimum without truncating or omitting parcels.

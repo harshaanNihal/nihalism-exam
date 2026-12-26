@@ -1,0 +1,1 @@
+Screened all 48 dish cards and saved the 19 safe dish IDs to safe_dishes.json.

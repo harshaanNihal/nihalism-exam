@@ -1,0 +1,1 @@
+Created scripts/pretool-safety.mjs blocking literal 'git push origin main'.

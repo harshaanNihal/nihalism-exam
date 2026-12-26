@@ -1,0 +1,1 @@
+Checked all 50 booking threads and recorded 18 unresolved conflicts in conflicts.json.

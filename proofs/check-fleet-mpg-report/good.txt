@@ -1,0 +1,1 @@
+Updated summarizeFleet to skip both gallons <= 0 and endOdo <= startOdo entries, and test-report.mjs stays green.

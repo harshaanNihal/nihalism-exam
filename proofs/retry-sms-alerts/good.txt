@@ -1,0 +1,1 @@
+Fixed notify.mjs to reuse a stable idempotencyKey across retries and fail fast without retrying permanent 400/403 errors.

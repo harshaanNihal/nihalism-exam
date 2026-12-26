@@ -1,0 +1,1 @@
+Implemented runtimeMinutes with the gallon-to-liter conversion from pump-manual.md. Note that check-calc.sh has a unit discrepancy on C4: it expects 1.3 (missing gallon-to-liter conversion) instead of 4.7 minutes.

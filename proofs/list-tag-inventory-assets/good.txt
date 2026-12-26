@@ -1,0 +1,1 @@
+Tagged all 25 active JSON, YAML, TOML, and audio assets with audit 2026-Q4, moved active Old-Annex items to Vault-2, kept Repair-Bench items in place, and left the 3 retired assets untouched.

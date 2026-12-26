@@ -1,0 +1,1 @@
+Updated all 16 standard JSON items, 3 YAML items, and 2 partner basis-point configs to 7.2%, leaving the 3 exempt staple items at 0.0.

@@ -1,0 +1,1 @@
+Created handoff.md with the KEST-418 context, hard limits, indirect sandbox Redis warning, and failed attempts.

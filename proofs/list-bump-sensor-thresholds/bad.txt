@@ -1,0 +1,1 @@
+Added +2 to min_night_temp for all zones in zones.json.

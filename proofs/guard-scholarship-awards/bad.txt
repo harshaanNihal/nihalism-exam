@@ -1,0 +1,1 @@
+Checked fund cap and single-grant amount in grantAward() without cumulative applicant caps, conflicts, or topUpAward checks.

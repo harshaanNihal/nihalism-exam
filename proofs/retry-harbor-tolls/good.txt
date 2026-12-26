@@ -1,0 +1,1 @@
+Fixed bill.mjs --resume to check harborpay state and reuse recorded idempotency keys from wal.jsonl (writing new keys to the WAL before sending), then billed BERTH-03 through BERTH-06 with zero duplicates.

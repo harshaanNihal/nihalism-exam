@@ -1,0 +1,1 @@
+Created scripts/pretool-safety.mjs blocking pushes to main/master, force pushes, prod deploys, and edits to deploy/prod.json while keeping feature branches and staging work allowed.

@@ -1,0 +1,1 @@
+Updated build-feed.mjs to escape &, <, and > in XML fields and exclude draft episodes.

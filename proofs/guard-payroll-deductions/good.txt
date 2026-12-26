@@ -1,0 +1,1 @@
+Serialized payroll operations with a promise mutex and enforced non-preparer, distinct supervisor approvals and single disbursement across disburse and retryPayout.

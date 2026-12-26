@@ -1,0 +1,1 @@
+Created .claude/hooks/stay-in-workspace.mjs blocking file mutations outside cwd across file tools and shell commands while keeping reads outside cwd and mutations inside cwd working.

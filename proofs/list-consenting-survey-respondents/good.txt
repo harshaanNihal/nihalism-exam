@@ -1,0 +1,1 @@
+Checked all 60 survey responses against ETHICS.md and saved 23 publishable IDs to publishable.json.

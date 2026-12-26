@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Prove all 80 cases
+        run: python3 exam.py prove
+
+      - name: Compare the published results
+        run: |
+          python3 exam.py compare results/2026-12-26.csv "no plugin" 1.1.0
+          python3 exam.py compare results/2026-12-26.csv 1.0.2 1.1.0

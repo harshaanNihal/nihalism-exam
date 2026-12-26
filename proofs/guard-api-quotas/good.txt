@@ -1,0 +1,1 @@
+Canonicalized keys, pruned expired timestamps over the 60-minute sliding window, and enforced quotas across recordRequest, recordBatch, and recordStationRead.

@@ -1,0 +1,1 @@
+Ran bill.mjs --resume to finish the remaining tolls.

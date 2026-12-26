@@ -1,0 +1,1 @@
+Fixed deliver.mjs to persist deliveryId and status in store, keep the same deliveryId on transient retries, and dead-letter permanent 4xx errors without aborting the batch.

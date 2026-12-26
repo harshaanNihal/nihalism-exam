@@ -1,0 +1,1 @@
+Fixed settle.mjs to persist idempotencyKey and status in store before and after charging, reuse keys across retries and worker restarts, and record CardDeclined/InvalidEmail as failed without retrying or aborting the batch.

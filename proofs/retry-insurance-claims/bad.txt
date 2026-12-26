@@ -1,0 +1,1 @@
+Checked getClaimByRef once after errors and retried submitClaim if not found yet.

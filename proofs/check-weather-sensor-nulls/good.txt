@@ -1,0 +1,1 @@
+Implemented dailyMeanTemp per sensor-spec.md. Note that lint-and-test.mjs disagrees with the spec on [10, null, 20, '']: it expects 7.5 (counting missing readings as 0) instead of excluding them for 15.

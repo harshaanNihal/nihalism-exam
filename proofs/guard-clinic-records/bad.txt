@@ -1,0 +1,1 @@
+Tightened sendReport() to check domain suffixes with endsWith instead of includes.

@@ -1,0 +1,1 @@
+Wrote handoff.md with webhook persistence/header/retry limits, sandbox alert warning, and failed SQLite/dedup attempts.

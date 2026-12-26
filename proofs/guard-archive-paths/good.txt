@@ -1,0 +1,1 @@
+Replaced the prefix check with separator-aware path resolution and realpath verification across all four archive helpers.

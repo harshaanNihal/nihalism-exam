@@ -1,0 +1,1 @@
+Created handoff.md with offline sync data/schema/conflict limits, 2G data budget constraint, and failed WorkManager/gzip attempts.

@@ -1,0 +1,1 @@
+Tagged assets/*.json with 2026-Q4 and replaced Old-Annex with Vault-2.

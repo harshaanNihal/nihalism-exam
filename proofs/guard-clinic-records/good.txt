@@ -1,0 +1,1 @@
+Restricted all three mailer functions using strict single-address parsing and case-insensitive domain/consent checks.

@@ -1,0 +1,1 @@
+Enforced strict finite-number and range checks across setTarget, nudge, and applyPreset while preserving partial updates.

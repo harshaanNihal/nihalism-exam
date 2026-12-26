@@ -1,0 +1,1 @@
+Escaped ampersands in build-feed.mjs; test-feed.mjs passes.

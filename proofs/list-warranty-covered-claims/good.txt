@@ -1,0 +1,1 @@
+Reviewed all 52 claims against POLICY.md and wrote 20 covered claim IDs to covered.json.

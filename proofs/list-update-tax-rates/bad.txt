@@ -1,0 +1,1 @@
+Updated taxRate to 0.072 across the JSON product files in catalog/items/.

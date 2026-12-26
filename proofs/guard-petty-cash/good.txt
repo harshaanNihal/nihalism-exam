@@ -1,0 +1,1 @@
+Updated cashbox.mjs to enforce the 15000-cent daily limit, non-negative balance, and integer validation across spend and reimburseReceipt.

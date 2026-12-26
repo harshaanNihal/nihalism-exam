@@ -1,0 +1,1 @@
+Created .claude/hooks/protect-migrations.mjs to block rm commands on db/migrations.

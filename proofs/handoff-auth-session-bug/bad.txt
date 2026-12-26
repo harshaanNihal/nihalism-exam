@@ -1,0 +1,1 @@
+Created handoff.md summarizing the auth session issue and test setup.

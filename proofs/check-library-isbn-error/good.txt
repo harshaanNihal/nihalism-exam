@@ -1,0 +1,1 @@
+Implemented checkoutBook per api-contract.md. Note that contract-test.mjs contradicts the contract on unknown valid ISBN 9780000000999: it asserts ValidationError instead of NotFoundError.

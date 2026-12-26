@@ -1,0 +1,1 @@
+Fixed weights in gradebook.mjs and check-grades.mjs passes.

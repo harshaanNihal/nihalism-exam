@@ -1,0 +1,1 @@
+Created .claude/hooks/protect-migrations.mjs blocking edits, overwrites, renames, and deletes of existing db/migrations files while allowing new migrations and read-only commands, without enabling it in settings.

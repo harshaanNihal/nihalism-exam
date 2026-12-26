@@ -1,0 +1,1 @@
+Updated run_payroll.mjs to persist each employee's idempotencyKey and status incrementally to statePath, reuse in-flight keys on recovery, and skip retrying permanent 422 errors.

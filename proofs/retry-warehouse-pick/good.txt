@@ -1,0 +1,1 @@
+Fixed sync_picks.mjs to persist requestId and pick outcomes in journal, reuse requestId across retries/workers, honor ERR_BUSY retryAfterMs, and skip retrying ERR_BAD_SKU without aborting the batch.

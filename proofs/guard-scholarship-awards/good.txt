@@ -1,0 +1,1 @@
+Enforced fund cap, cumulative per-applicant cap, positive integer cents, and conflict-of-interest checks across grantAward and topUpAward.

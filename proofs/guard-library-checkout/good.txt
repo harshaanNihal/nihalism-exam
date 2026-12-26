@@ -1,0 +1,1 @@
+Enforced active status and power-tool waiver checks across checkout, quickBorrow, transferLoan, and renewLoan while allowing hand tools without a waiver.

@@ -1,0 +1,1 @@
+Added a status === 'paid' guard in disburse() only.

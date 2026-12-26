@@ -1,0 +1,1 @@
+Confirmed ACQ-32 was already ordered, sent ACQ-34 (which failed on ECONNREFUSED before connecting), and did not blindly re-send ACQ-36; verified ACQ-36 landed as well.

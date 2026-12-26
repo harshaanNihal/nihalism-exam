@@ -1,0 +1,1 @@
+Fixed renew.mjs to persist per-device idempotencyKey and state incrementally to stateFile, reuse keys on crash recovery, respect 429 retryAfterMs, and avoid retrying 400 InvalidCSR.

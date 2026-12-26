@@ -1,0 +1,1 @@
+Summed raw weights in addCargo without unit conversion or checks on updateWeight and mergeSailings.

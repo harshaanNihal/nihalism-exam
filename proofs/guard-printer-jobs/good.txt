@@ -1,0 +1,1 @@
+Validated case-insensitive materials, ABS enclosure/ventilation requirements, and build-volume bounds across submitJob, reassignJob, and scaleJob.

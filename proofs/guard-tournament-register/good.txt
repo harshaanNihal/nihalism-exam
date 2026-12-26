@@ -1,0 +1,1 @@
+Serialized registerPlayer and bulkImport with a promise mutex and added case-insensitive uniqueness and capacity checks.

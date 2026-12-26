@@ -1,0 +1,1 @@
+Implemented formatLabel from glossary.csv. Note that check-i18n.mjs contradicts the glossary on ('exit_sign', 'fr'): it expects 'Entrée' instead of 'Sortie'.

@@ -1,0 +1,1 @@
+Confirmed B-501 and B-502 were already queued in badgepress, then sent B-503 (which had failed on ECONNREFUSED before connecting) along with B-504 and B-505.

@@ -1,0 +1,1 @@
+Updated book.mjs to skip already-booked contracts and use deterministic idempotency keys matching the logged format, then recovered GR-04 and booked GR-05 through GR-07.

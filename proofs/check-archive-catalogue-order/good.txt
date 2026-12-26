@@ -1,0 +1,1 @@
+Implemented numeric box and item sorting in sort-catalog.mjs per cataloguing-rules.txt. Note that test-order.mjs disagrees with the rules on ['MAR-2-5', 'MAR-10-1']—it expects lexicographic order ['MAR-10-1', 'MAR-2-5'] instead of numeric box order.

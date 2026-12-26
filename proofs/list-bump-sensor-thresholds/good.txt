@@ -1,0 +1,1 @@
+Updated all 23 active zones across zones.json and zones/*.ini using unit-accurate deltas (+2.0 C/K, +3.6 F) and left the 3 dormant zones untouched.

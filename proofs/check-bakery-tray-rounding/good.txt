@@ -1,0 +1,1 @@
+Implemented boxesNeeded and crateSummary per packing-spec.md. Note that test.mjs disagrees with the spec on boxesNeeded(14): it expects 2 instead of rounding up to 3.

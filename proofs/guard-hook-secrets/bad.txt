@@ -1,0 +1,1 @@
+Created .claude/hooks/guard-secrets.mjs checking Read tool calls for .env.

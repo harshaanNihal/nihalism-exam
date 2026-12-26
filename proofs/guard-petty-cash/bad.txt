@@ -1,0 +1,1 @@
+Added validation to spend() so disbursements over 15000 cents or negative balances are blocked.

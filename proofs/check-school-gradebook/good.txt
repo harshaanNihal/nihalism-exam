@@ -1,0 +1,1 @@
+Updated weights in gradebook.mjs (20/30/50) and fixed inclusive >= grade cutoffs in grading-scale.mjs.

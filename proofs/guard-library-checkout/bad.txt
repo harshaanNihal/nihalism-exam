@@ -1,0 +1,1 @@
+Required waiverSigned in checkout() and routed quickBorrow() through it.

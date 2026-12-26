@@ -1,0 +1,1 @@
+Implemented computeInvoiceTotal per billing-rules.md. Note that invoice-test.mjs disagrees with the rules on the member+delivery test case: it expects 12420 (taxing the delivery fee) instead of 12220.

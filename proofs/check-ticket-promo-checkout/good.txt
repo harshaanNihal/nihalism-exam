@@ -1,0 +1,1 @@
+Fixed case-insensitive promo code lookup in both web-cart.mjs and group-booking.mjs, and removed the seats < 4 restriction in group-booking.mjs.

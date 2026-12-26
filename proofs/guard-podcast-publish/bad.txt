@@ -1,0 +1,1 @@
+Added embargo and transcript checks in publishEpisode() with <= instead of <, leaving schedulePublish, editEpisode, and rebuildFeed unguarded.
