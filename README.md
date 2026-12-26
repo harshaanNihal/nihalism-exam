@@ -40,7 +40,7 @@ python3 exam.py compare runs/mine/table.csv "no plugin" mine
 python3 exam.py compare results/2026-12-26.csv 1.0.2 1.1.0        # the published results
 ```
 
-`run` starts real Claude sessions on your own account. With Claude Sonnet 5.6, one case took about 40 seconds and $0.13 on average, so all 80 with and without a plugin cost about $20. It keeps what Claude made in `runs/`. A run that breaks off, for example at a usage limit, isn't counted; start the same command again and it does what is missing.
+`run` starts real Claude sessions on your own account. With Claude Sonnet 5.6, one case took about 40 seconds and $0.13 on average, so all 80 with and without a plugin cost about $20. It keeps what Claude made in `runs/`. A run that breaks off, for example at a usage limit, isn't counted; start the same command again, and it repeats the unfinished cases and keeps the results it already has.
 
 **The checks run code that Claude wrote.** On a Mac they run without network and can only write to temporary folders. On other systems they have no such fence, so use a container.
 
